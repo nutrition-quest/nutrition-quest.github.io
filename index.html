@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Quest: The Healthy Eating Adventure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #a8e6cf, #dcedc1, #ffd3b6);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 8px solid #ff8ba7;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #ffd3d3;
+        }
+        
+        .tagline {
+            color: #4a9c7d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .board-container {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 6px solid #4a9c7d;
+            position: relative;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 6px solid #ff8ba7;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            gap: 5px;
+            height: 800px;
+            width: 100%;
+            background-color: #f9f7f1;
+            border-radius: 10px;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cell {
+            background-color: #dcedc1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        
+        .cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cell.start {
+            background-color: #ffd3b6;
+            border-color: #ff8ba7;
+        }
+        
+        .cell.finish {
+            background-color: #a8e6cf;
+            border-color: #4a9c7d;
+            font-size: 2.5rem;
+        }
+        
+        .cell.nutrient {
+            background-color: #b5e9fc;
+            border-color: #64c2ed;
+        }
+        
+        .cell.exercise {
+            background-color: #ffd3d3;
+            border-color: #ff8ba7;
+        }
+        
+        .cell.food {
+            background-color: #fff9c4;
+            border-color: #ffd54f;
+        }
+        
+        .cell.challenge {
+            background-color: #e1bee7;
+            border-color: #ba68c8;
+        }
+        
+        .cell.water {
+            background-color: #bbdefb;
+            border-color: #2196f3;
+        }
+        
+        .cell.fruit {
+            background-color: #ffcdd2;
+            border-color: #f44336;
+        }
+        
+        .player {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: all 0.5s ease;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .player-1 {
+            background-color: #ff6b6b;
+            color: white;
+            transform: translate(-50%, -50%);
+        }
+        
+        .player-2 {
+            background-color: #4a9c7d;
+            color: white;
+            transform: translate(-50%, -50%);
+        }
+        
+        .player-3 {
+            background-color: #64c2ed;
+            color: white;
+            transform: translate(-50%, -50%);
+        }
+        
+        .player-4 {
+            background-color: #ba68c8;
+            color: white;
+            transform: translate(-50%, -50%);
+        }
+        
+        .controls h2 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .player-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .player-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            width: 26%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+        }
+        
+        .player-card.active {
+            border-color: #ff8ba7;
+            transform: scale(1.05);
+        }
+        
+        .player-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .player-nutrients {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .dice-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .dice {
+            font-size: 5rem;
+            color: #ff6b6b;
+            cursor: pointer;
+            margin: 0 auto 15px;
+            transition: transform 0.5s ease;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dice.rolling {
+            animation: rollDice 1s ease infinite;
+        }
+        
+        @keyframes rollDice {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        button {
+            background-color: #4a9c7d;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 15px auto;
+            width: 80%;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background-color: #3d8268;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .info-display {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 4px solid #64c2ed;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .info-display h3 {
+            color: #4a9c7d;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .nutrient-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .nutrient-carbs { background-color: #ff8ba7; }
+        .nutrient-protein { background-color: #4a9c7d; }
+        .nutrient-fat { background-color: #ffd54f; }
+        .nutrient-vitamins { background-color: #64c2ed; }
+        .nutrient-minerals { background-color: #ba68c8; }
+        .nutrient-water { background-color: #2196f3; }
+        .nutrient-fiber { background-color: #a1887f; }
+        
+        .fun-fact {
+            background-color: #fff9c4;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ffd54f;
+        }
+        
+        .food-example {
+            display: inline-block;
+            background-color: #dcedc1;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .fruit-card, .water-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 5px solid;
+        }
+        
+        .fruit-card {
+            border-left-color: #ff6b6b;
+        }
+        
+        .water-card {
+            border-left-color: #2196f3;
+        }
+        
+        .fruit-type {
+            display: inline-block;
+            background-color: #ffcdd2;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .water-type {
+            display: inline-block;
+            background-color: #bbdefb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .challenge-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .challenge-option {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .challenge-option:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .challenge-option.correct {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+        }
+        
+        .challenge-option.wrong {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+        
+        .game-instructions {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 6px solid #ffd54f;
+        }
+        
+        .game-instructions h2 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .instructions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .instruction-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instruction-item h3 {
+            color: #4a9c7d;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instruction-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 1100px) {
+            .game-board {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .game-board {
+                height: 400px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-area {
+                flex-direction: column;
+            }
+            
+            .game-board {
+                height: 350px;
+            }
+            
+            .player-info {
+                flex-wrap: wrap;
+            }
+            
+            .player-card {
+                width: 48%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-apple-alt"></i> Nutrition Quest</h1>
+            <p class="tagline">The Healthy Eating Adventure!</p>
+            <p>Learn about the 7 essential nutrients, balanced diets, exercise, and healthy habits while having fun!</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="board-container">
+                <div class="game-board" id="gameBoard">
+                    <!-- Game board will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <h2><i class="fas fa-gamepad"></i> Game Controls</h2>
+                
+                <div class="player-info" id="playerInfo">
+                    <!-- Player cards will be generated by JavaScript -->
+                </div>
+                
+                <div class="dice-container">
+                    <div class="dice" id="dice">🎲</div>
+                    <button id="rollDiceBtn">Roll Dice & Move!</button>
+                    <button id="nextPlayerBtn">Next Player</button>
+                </div>
+                
+                <div class="info-display" id="infoDisplay">
+                    <h3>Welcome to Nutrition Quest!</h3>
+                    <p>Roll the dice to start your nutrition adventure. Land on different spaces to learn about healthy eating!</p>
+                    <div class="fun-fact">
+                        <strong>Did You Know?</strong> Carrots were originally purple, not orange! Orange carrots were bred in the Netherlands in the 16th century.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-instructions">
+            <h2><i class="fas fa-book-open"></i> How to Play</h2>
+            <div class="instructions-list">
+                <div class="instruction-item">
+                    <h3><i class="fas fa-dice instruction-icon"></i> Step 1: Roll the Dice</h3>
+                    <p>Click the "Roll Dice & Move!" button to roll the dice and move your player along the board.</p>
+                </div>
+                <div class="instruction-item">
+                    <h3><i class="fas fa-utensils instruction-icon"></i> Step 2: Learn About Nutrients</h3>
+                    <p>Land on nutrient spaces to collect nutrients and learn about their importance for your body.</p>
+                </div>
+                <div class="instruction-item">
+                    <h3><i class="fas fa-running instruction-icon"></i> Step 3: Exercise & Challenges</h3>
+                    <p>Exercise spaces give you energy points. Challenge spaces test your nutrition knowledge!</p>
+                </div>
+                <div class="instruction-item">
+                    <h3><i class="fas fa-flag-checkered instruction-icon"></i> Step 4: Reach the Finish</h3>
+                    <p>The first player to collect all 7 nutrients and reach the finish line wins the game!</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Nutrition Quest - Designed to teach younger students about healthy eating, the 7 essential nutrients, exercise, and balanced diets.</p>
+            <p>Remember: A balanced diet and regular exercise are key to a healthy life!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Enhanced Game data with more fruit and water information
+        const gameData = {
+            // The 7 essential nutrients
+            nutrients: [
+                { id: 1, name: "Carbohydrates", color: "#ff8ba7", icon: "🍞", description: "Provide energy for your body and brain", foods: ["Bread", "Pasta", "Rice", "Potatoes"], funFact: "Carbohydrates are the body's main source of energy!" },
+                { id: 2, name: "Protein", color: "#4a9c7d", icon: "🍗", description: "Build and repair tissues, make enzymes and hormones", foods: ["Chicken", "Fish", "Beans", "Eggs"], funFact: "Your hair and nails are mostly made of protein!" },
+                { id: 3, name: "Fats", color: "#ffd54f", icon: "🥑", description: "Store energy, protect organs, help absorb vitamins", foods: ["Avocado", "Nuts", "Olive Oil", "Cheese"], funFact: "Your brain is about 60% fat!" },
+                { id: 4, name: "Vitamins", color: "#64c2ed", icon: "🍊", description: "Help with immunity, healing, and converting food to energy", foods: ["Oranges", "Carrots", "Broccoli", "Strawberries"], funFact: "Vitamin C helps heal cuts and wounds!" },
+                { id: 5, name: "Minerals", color: "#ba68c8", icon: "🥦", description: "Build strong bones, transmit nerve signals, make hormones", foods: ["Broccoli", "Milk", "Spinach", "Bananas"], funFact: "Calcium in milk helps build strong bones!" },
+                { id: 6, name: "Water", color: "#2196f3", icon: "💧", description: "Transport nutrients, regulate temperature, remove waste", foods: ["Watermelon", "Cucumber", "Tomatoes", "Celery"], funFact: "Your body is about 60% water!" },
+                { id: 7, name: "Fiber", color: "#a1887f", icon: "🌾", description: "Aid digestion, help maintain healthy weight, lower disease risk", foods: ["Whole grains", "Beans", "Apples", "Berries"], funFact: "Fiber helps keep your digestive system healthy!" }
+            ],
+            
+            // Enhanced fruits data
+            fruits: [
+                {
+                    name: "Apple",
+                    icon: "🍎",
+                    benefits: ["Rich in fiber", "Contains vitamin C", "Good for heart health"],
+                    types: ["Red Delicious", "Granny Smith", "Gala", "Fuji"],
+                    funFact: "There are over 7,500 different varieties of apples grown worldwide!"
+                },
+                {
+                    name: "Banana",
+                    icon: "🍌",
+                    benefits: ["High in potassium", "Good source of vitamin B6", "Natural energy boost"],
+                    types: ["Cavendish", "Plantain", "Red Banana", "Lady Finger"],
+                    funFact: "Bananas are berries, but strawberries aren't!"
+                },
+                {
+                    name: "Orange",
+                    icon: "🍊",
+                    benefits: ["Excellent source of vitamin C", "Boosts immunity", "Good for skin health"],
+                    types: ["Navel", "Valencia", "Blood Orange", "Clementine"],
+                    funFact: "Oranges are the largest citrus fruit in the world!"
+                },
+                {
+                    name: "Strawberry",
+                    icon: "🍓",
+                    benefits: ["High in antioxidants", "Rich in vitamin C", "Good for brain health"],
+                    types: ["June-bearing", "Everbearing", "Day-neutral"],
+                    funFact: "Strawberries are the only fruit with seeds on the outside!"
+                },
+                {
+                    name: "Watermelon",
+                    icon: "🍉",
+                    benefits: ["92% water", "Contains vitamins A and C", "Helps with hydration"],
+                    types: ["Seeded", "Seedless", "Yellow", "Mini"],
+                    funFact: "Watermelons are actually vegetables - they're related to cucumbers and pumpkins!"
+                },
+                {
+                    name: "Blueberry",
+                    icon: "🫐",
+                    benefits: ["Super high in antioxidants", "Good for brain health", "Supports heart health"],
+                    types: ["Highbush", "Lowbush", "Half-high"],
+                    funFact: "Blueberries are one of the only natural foods that are truly blue in color!"
+                },
+                {
+                    name: "Grapes",
+                    icon: "🍇",
+                    benefits: ["Contains resveratrol", "Good for heart health", "Natural source of energy"],
+                    types: ["Red", "Green", "Black", "Cotton Candy"],
+                    funFact: "It takes about 2.5 pounds of grapes to make one bottle of wine!"
+                }
+            ],
+            
+            // Enhanced water information
+            waterInfo: {
+                importance: [
+                    "Carries nutrients and oxygen to cells",
+                    "Helps digest food",
+                    "Regulates body temperature",
+                    "Protects organs and tissues",
+                    "Lubricates joints",
+                    "Helps remove waste from the body"
+                ],
+                dailyNeeds: {
+                    children: "5-8 glasses per day",
+                    teens: "8-10 glasses per day",
+                    adults: "8-12 glasses per day"
+                },
+                sources: [
+                    "Drinking water",
+                    "Fruits like watermelon and strawberries",
+                    "Vegetables like cucumber and lettuce",
+                    "Milk and juice",
+                    "Soup and broth"
+                ],
+                types: [
+                    {name: "Tap Water", icon: "🚰", fact: "Most tap water contains fluoride which helps prevent tooth decay!"},
+                    {name: "Bottled Water", icon: "🧴", fact: "Some bottled water comes from natural springs!"},
+                    {name: "Mineral Water", icon: "⛰️", fact: "Contains natural minerals like calcium and magnesium!"},
+                    {name: "Sparkling Water", icon: "🫧", fact: "Has carbon dioxide added to make it fizzy!"},
+                    {name: "Filtered Water", icon: "🔍", fact: "Goes through a filter to remove impurities!"}
+                ],
+                funFacts: [
+                    "By the time you feel thirsty, your body is already dehydrated!",
+                    "Water makes up about 73% of the human brain!",
+                    "A person can live about a month without food, but only about a week without water!",
+                    "Drinking water helps you think better and stay focused in school!",
+                    "Water helps keep your skin healthy and glowing!"
+                ]
+            },
+            
+            // Exercise activities
+            exercises: [
+                { name: "Jumping Jacks", points: 2, icon: "🤸" },
+                { name: "Running", points: 3, icon: "🏃" },
+                { name: "Swimming", points: 4, icon: "🏊" },
+                { name: "Cycling", points: 3, icon: "🚴" },
+                { name: "Dancing", points: 2, icon: "💃" }
+            ],
+            
+            // Healthy foods
+            healthyFoods: [
+                "Apple", "Banana", "Carrot", "Broccoli", "Spinach", "Yogurt", "Almonds", 
+                "Salmon", "Sweet Potato", "Blueberries", "Oatmeal", "Eggs", "Chicken", "Quinoa"
+            ],
+            
+            // Eating disorder facts (simplified for younger students)
+            eatingDisorderFacts: [
+                "Eating disorders are serious mental health conditions that affect how people think about food and their bodies.",
+                "Anorexia nervosa causes people to see themselves as overweight even when they're dangerously thin.",
+                "Bulimia nervosa involves cycles of overeating followed by purging through vomiting or excessive exercise.",
+                "Binge eating disorder involves eating large amounts of food in short periods without purging.",
+                "If you or a friend are struggling with eating, it's important to talk to a trusted adult or doctor."
+            ],
+            
+            // Challenge questions
+            challenges: [
+                {
+                    question: "Which nutrient gives you energy?",
+                    options: ["Protein", "Carbohydrates", "Vitamins", "Water"],
+                    correct: 1,
+                    fact: "Carbohydrates are your body's preferred source of energy!"
+                },
+                {
+                    question: "What should you do for at least 60 minutes every day?",
+                    options: ["Watch TV", "Play video games", "Exercise", "Eat candy"],
+                    correct: 2,
+                    fact: "Kids should get at least 60 minutes of physical activity each day!"
+                },
+                {
+                    question: "Which food is a good source of protein?",
+                    options: ["Apple", "Chicken", "Candy", "Soda"],
+                    correct: 1,
+                    fact: "Chicken, fish, eggs, beans, and nuts are all good sources of protein!"
+                },
+                {
+                    question: "How much of your plate should be fruits and vegetables?",
+                    options: ["One quarter", "Half", "One third", "All of it"],
+                    correct: 1,
+                    fact: "Half your plate should be fruits and vegetables for a balanced meal!"
+                },
+                {
+                    question: "Why is drinking water important?",
+                    options: ["It tastes good", "It helps your body function properly", "It's free", "All of the above"],
+                    correct: 1,
+                    fact: "Water helps transport nutrients, regulate temperature, and remove waste from your body!"
+                },
+                {
+                    question: "Which fruit has seeds on the outside?",
+                    options: ["Apple", "Banana", "Strawberry", "Orange"],
+                    correct: 2,
+                    fact: "Strawberries are the only fruit with seeds on the outside!"
+                },
+                {
+                    question: "How much of your body is water?",
+                    options: ["25%", "40%", "60%", "80%"],
+                    correct: 2,
+                    fact: "Your body is about 60% water - that's why staying hydrated is so important!"
+                }
+            ]
+        };
+
+        // Game state
+        const gameState = {
+            players: [
+                { id: 1, name: "Player 1", position: 0, nutrients: [], energy: 10, color: "#ff6b6b", icon: "👧" },
+                { id: 2, name: "Player 2", position: 0, nutrients: [], energy: 10, color: "#4a9c7d", icon: "👦" },
+                { id: 3, name: "Player 3", position: 0, nutrients: [], energy: 10, color: "#64c2ed", icon: "👩" },
+                { id: 4, name: "Player 4", position: 0, nutrients: [], energy: 10, color: "#ba68c8", icon: "🧑" }
+            ],
+            currentPlayer: 0,
+            gameBoard: [],
+            boardSize: 100,
+            gameActive: true,
+            winner: null
+        };
+
+        // Initialize the game
+        function initGame() {
+            createGameBoard();
+            renderGameBoard();
+            renderPlayerCards();
+            updateInfoDisplay("Welcome to Nutrition Quest! Roll the dice to start learning about healthy eating.", "start");
+            
+            // Add event listeners to buttons
+            document.getElementById("rollDiceBtn").addEventListener("click", rollDiceAndMove);
+            document.getElementById("nextPlayerBtn").addEventListener("click", nextPlayer);
+            
+            // Add click handler to dice
+            document.getElementById("dice").addEventListener("click", rollDiceAndMove);
+        }
+
+        // Create the game board with different cell types
+        function createGameBoard() {
+            gameState.gameBoard = [];
+            
+            // Define special positions
+            const startPos = 0;
+            const finishPos = gameState.boardSize - 1;
+            
+            // Predefine some special positions for variety
+            const nutrientPositions = [5, 12, 19, 26, 33, 40, 47, 54, 61, 68, 75, 82, 89, 96];
+            const exercisePositions = [8, 17, 25, 34, 42, 51, 59, 67, 76, 84, 93];
+            const fruitPositions = [3, 11, 20, 29, 38, 46, 55, 64, 73, 81, 90, 98];
+            const waterPositions = [7, 16, 24, 35, 44, 52, 63, 72, 79, 88, 97];
+            const challengePositions = [15, 30, 45, 60, 78, 95];
+            
+            for (let i = 0; i < gameState.boardSize; i++) {
+                let cellType = "normal";
+                let cellData = null;
+                
+                if (i === startPos) {
+                    cellType = "start";
+                    cellData = { text: "START", icon: "🏁" };
+                } else if (i === finishPos) {
+                    cellType = "finish";
+                    cellData = { text: "FINISH", icon: "🏆" };
+                } else if (nutrientPositions.includes(i)) {
+                    cellType = "nutrient";
+                    // Assign a random nutrient
+                    const nutrientIndex = i % gameData.nutrients.length;
+                    cellData = gameData.nutrients[nutrientIndex];
+                } else if (exercisePositions.includes(i)) {
+                    cellType = "exercise";
+                    const exerciseIndex = i % gameData.exercises.length;
+                    cellData = gameData.exercises[exerciseIndex];
+                } else if (fruitPositions.includes(i)) {
+                    cellType = "fruit";
+                    const fruitIndex = i % gameData.fruits.length;
+                    cellData = gameData.fruits[fruitIndex];
+                } else if (waterPositions.includes(i)) {
+                    cellType = "water";
+                    cellData = gameData.waterInfo;
+                } else if (challengePositions.includes(i)) {
+                    cellType = "challenge";
+                    const challengeIndex = i % gameData.challenges.length;
+                    cellData = gameData.challenges[challengeIndex];
+                } else {
+                    // Normal cells just have their number
+                    cellType = "normal";
+                    cellData = { text: i + 1, icon: "" };
+                }
+                
+                gameState.gameBoard.push({
+                    index: i,
+                    type: cellType,
+                    data: cellData
+                });
+            }
+        }
+
+        // Render the game board
+        function renderGameBoard() {
+            const boardElement = document.getElementById("gameBoard");
+            boardElement.innerHTML = "";
+            
+            // Create cells
+            gameState.gameBoard.forEach(cell => {
+                const cellElement = document.createElement("div");
+                cellElement.className = `cell ${cell.type}`;
+                cellElement.dataset.index = cell.index;
+                
+                // Set cell content based on type
+                switch(cell.type) {
+                    case "start":
+                        cellElement.innerHTML = `<div>${cell.data.icon}</div><div style="font-size:0.7rem;">${cell.data.text}</div>`;
+                        break;
+                    case "finish":
+                        cellElement.innerHTML = `<div>${cell.data.icon}</div><div style="font-size:0.7rem;">${cell.data.text}</div>`;
+                        break;
+                    case "nutrient":
+                        cellElement.innerHTML = `<div>${cell.data.icon}</div>`;
+                        cellElement.title = cell.data.name;
+                        break;
+                    case "exercise":
+                        cellElement.innerHTML = `<div>${cell.data.icon}</div>`;
+                        cellElement.title = cell.data.name;
+                        break;
+                    case "fruit":
+                        cellElement.innerHTML = `<div>${cell.data.icon}</div>`;
+                        cellElement.title = cell.data.name;
+                        break;
+                    case "water":
+                        cellElement.innerHTML = `<div>💧</div>`;
+                        cellElement.title = "Water Station";
+                        break;
+                    case "challenge":
+                        cellElement.innerHTML = `<div>❓</div>`;
+                        cellElement.title = "Challenge!";
+                        break;
+                    default:
+                        cellElement.innerHTML = `<div style="font-size:1rem;">${cell.index + 1}</div>`;
+                }
+                
+                boardElement.appendChild(cellElement);
+            });
+            
+            // Render players on the board
+            renderPlayersOnBoard();
+        }
+
+        // Render players on the board
+        function renderPlayersOnBoard() {
+            // Remove any existing player elements
+            document.querySelectorAll('.player').forEach(el => el.remove());
+            
+            // Add players to the board
+            gameState.players.forEach(player => {
+                if (player.position >= 0 && player.position < gameState.boardSize) {
+                    const cell = document.querySelector(`.cell[data-index="${player.position}"]`);
+                    if (cell) {
+                        const playerElement = document.createElement("div");
+                        playerElement.className = `player player-${player.id}`;
+                        playerElement.innerHTML = player.icon;
+                        playerElement.id = `player-${player.id}`;
+                        
+                        // Position the player on the cell
+                        const cellRect = cell.getBoundingClientRect();
+                        const boardRect = document.getElementById("gameBoard").getBoundingClientRect();
+                        
+                        // For multiple players on the same cell, offset them
+                        const playersOnCell = gameState.players.filter(p => p.position === player.position).length;
+                        const playerIndex = gameState.players.filter(p => p.position === player.position).findIndex(p => p.id === player.id);
+                        
+                        let leftOffset = 50; // Default center
+                        let topOffset = 50; // Default center
+                        
+                        if (playersOnCell > 1) {
+                            // Arrange players in a small grid on the cell
+                            if (playersOnCell === 2) {
+                                leftOffset = playerIndex === 0 ? 30 : 70;
+                                topOffset = 50;
+                            } else if (playersOnCell === 3) {
+                                if (playerIndex === 0) { leftOffset = 50; topOffset = 30; }
+                                else if (playerIndex === 1) { leftOffset = 30; topOffset = 70; }
+                                else { leftOffset = 70; topOffset = 70; }
+                            } else if (playersOnCell === 4) {
+                                if (playerIndex === 0) { leftOffset = 30; topOffset = 30; }
+                                else if (playerIndex === 1) { leftOffset = 70; topOffset = 30; }
+                                else if (playerIndex === 2) { leftOffset = 30; topOffset = 70; }
+                                else { leftOffset = 70; topOffset = 70; }
+                            }
+                        }
+                        
+                        playerElement.style.left = `${leftOffset}%`;
+                        playerElement.style.top = `${topOffset}%`;
+                        
+                        cell.appendChild(playerElement);
+                    }
+                }
+            });
+        }
+
+        // Render player cards
+        function renderPlayerCards() {
+            const playerInfoElement = document.getElementById("playerInfo");
+            playerInfoElement.innerHTML = "";
+            
+            gameState.players.forEach(player => {
+                const isActive = player.id === gameState.players[gameState.currentPlayer].id;
+                
+                const playerCard = document.createElement("div");
+                playerCard.className = `player-card ${isActive ? "active" : ""}`;
+                playerCard.style.borderColor = player.color;
+                
+                playerCard.innerHTML = `
+                    <div class="player-name" style="color: ${player.color};">${player.icon} ${player.name}</div>
+                    <div class="player-position">Position: ${player.position + 1}</div>
+                    <div class="player-nutrients">Nutrients: ${player.nutrients.length}/7</div>
+                    <div class="player-energy">Energy: ${player.energy}</div>
+                `;
+                
+                playerInfoElement.appendChild(playerCard);
+            });
+        }
+
+        // Update the information display
+        function updateInfoDisplay(message, type = "info") {
+            const infoDisplay = document.getElementById("infoDisplay");
+            
+            // Create a colorful header based on type
+            let header = "";
+            let headerColor = "#4a9c7d";
+            
+            if (type === "nutrient") header = "Nutrient Discovery!";
+            else if (type === "exercise") header = "Exercise Time!";
+            else if (type === "fruit") header = "Fruit Fun Facts!";
+            else if (type === "water") header = "Water Wisdom!";
+            else if (type === "challenge") header = "Challenge!";
+            else if (type === "start") header = "Welcome!";
+            else header = "Game Update";
+            
+            if (type === "nutrient") headerColor = "#64c2ed";
+            else if (type === "exercise") headerColor = "#ff8ba7";
+            else if (type === "fruit") headerColor = "#ff6b6b";
+            else if (type === "water") headerColor = "#2196f3";
+            else if (type === "challenge") headerColor = "#ba68c8";
+            
+            // Create nutrient icons if player collected nutrients
+            const currentPlayer = gameState.players[gameState.currentPlayer];
+            let nutrientIcons = "";
+            
+            if (currentPlayer.nutrients.length > 0) {
+                nutrientIcons = "<div style='margin: 10px 0;'>";
+                currentPlayer.nutrients.forEach(nutrientId => {
+                    const nutrient = gameData.nutrients.find(n => n.id === nutrientId);
+                    nutrientIcons += `<span class="nutrient-icon nutrient-${nutrient.name.toLowerCase()}" title="${nutrient.name}">${nutrient.icon}</span>`;
+                });
+                nutrientIcons += "</div>";
+            }
+            
+            infoDisplay.innerHTML = `
+                <h3 style="color: ${headerColor}">${header}</h3>
+                <p>${message}</p>
+                ${nutrientIcons}
+            `;
+            
+            // Add fun facts randomly (but not for challenge type)
+            if (Math.random() > 0.5 && type !== "challenge") {
+                let funFactElement = document.createElement("div");
+                funFactElement.className = "fun-fact";
+                
+                // Select appropriate fun fact based on cell type
+                if (type === "fruit") {
+                    const fruitFacts = [
+                        "The world's most popular fruit is the tomato! (Yes, it's a fruit!)",
+                        "Pineapples take about 2 years to grow before they're ready to eat!",
+                        "Bananas are naturally radioactive because they contain potassium!",
+                        "Strawberries are members of the rose family!"
+                    ];
+                    funFactElement.innerHTML = `<strong>Fruit Fact!</strong> ${fruitFacts[Math.floor(Math.random() * fruitFacts.length)]}`;
+                } else if (type === "water") {
+                    funFactElement.innerHTML = `<strong>Water Fact!</strong> ${gameData.waterInfo.funFacts[Math.floor(Math.random() * gameData.waterInfo.funFacts.length)]}`;
+                } else {
+                    const nutrient = gameData.nutrients[Math.floor(Math.random() * gameData.nutrients.length)];
+                    funFactElement.innerHTML = `<strong>Did You Know?</strong> ${nutrient.funFact}`;
+                }
+                
+                infoDisplay.appendChild(funFactElement);
+            }
+        }
+
+        // Roll dice and move player
+        function rollDiceAndMove() {
+            if (!gameState.gameActive) {
+                updateInfoDisplay("Game over! " + gameState.winner + " wins! Refresh the page to play again.", "info");
+                return;
+            }
+            
+            const diceElement = document.getElementById("dice");
+            const rollDiceBtn = document.getElementById("rollDiceBtn");
+            
+            // Disable button during animation
+            rollDiceBtn.disabled = true;
+            
+            // Animate dice
+            diceElement.classList.add("rolling");
+            
+            // Roll dice after animation
+            setTimeout(() => {
+                const diceRoll = Math.floor(Math.random() * 6) + 1;
+                diceElement.textContent = getDiceFace(diceRoll);
+                diceElement.classList.remove("rolling");
+                
+                movePlayer(diceRoll);
+                rollDiceBtn.disabled = false;
+            }, 1000);
+        }
+
+        // Get dice face emoji
+        function getDiceFace(number) {
+            const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+            return diceFaces[number - 1];
+        }
+
+        // Move the current player
+        function movePlayer(spaces) {
+            const player = gameState.players[gameState.currentPlayer];
+            const newPosition = player.position + spaces;
+            
+            // Check if player would go past the finish
+            if (newPosition >= gameState.boardSize) {
+                player.position = gameState.boardSize - 1;
+                updateInfoDisplay(`${player.name} reached the finish line! But they need all 7 nutrients to win.`, "finish");
+            } else {
+                player.position = newPosition;
+            }
+            
+            // Render the updated board
+            renderPlayersOnBoard();
+            renderPlayerCards();
+            
+            // Handle the cell the player landed on
+            handleCellAction(player.position);
+        }
+
+        // Handle actions based on the cell type
+        function handleCellAction(position) {
+            const cell = gameState.gameBoard[position];
+            const player = gameState.players[gameState.currentPlayer];
+            
+            switch(cell.type) {
+                case "nutrient":
+                    handleNutrientCell(cell.data, player);
+                    break;
+                case "exercise":
+                    handleExerciseCell(cell.data, player);
+                    break;
+                case "fruit":
+                    handleFruitCell(cell.data, player);
+                    break;
+                case "water":
+                    handleWaterCell(cell.data, player);
+                    break;
+                case "challenge":
+                    handleChallengeCell(cell.data, player);
+                    break;
+                case "finish":
+                    handleFinishCell(player);
+                    break;
+                default:
+                    updateInfoDisplay(`${player.name} moved to position ${position + 1}.`, "info");
+            }
+        }
+
+        // Handle nutrient cell
+        function handleNutrientCell(nutrient, player) {
+            // Check if player already has this nutrient
+            if (!player.nutrients.includes(nutrient.id)) {
+                player.nutrients.push(nutrient.id);
+                
+                // Show food examples
+                const foodExamples = nutrient.foods.map(food => `<span class="food-example">${food}</span>`).join("");
+                
+                updateInfoDisplay(
+                    `${player.name} collected ${nutrient.icon} <strong>${nutrient.name}</strong>!<br><br>
+                    <strong>What it does:</strong> ${nutrient.description}<br><br>
+                    <strong>Food sources:</strong> ${foodExamples}`,
+                    "nutrient"
+                );
+                
+                // Check for win condition
+                if (player.nutrients.length === 7 && player.position === gameState.boardSize - 1) {
+                    gameState.gameActive = false;
+                    gameState.winner = player.name;
+                    updateInfoDisplay(`🎉 ${player.name} wins! They collected all 7 nutrients and reached the finish line! 🎉`, "finish");
+                }
+            } else {
+                updateInfoDisplay(
+                    `${player.name} already has ${nutrient.icon} <strong>${nutrient.name}</strong>!<br><br>
+                    Remember: ${nutrient.description}`,
+                    "nutrient"
+                );
+            }
+            
+            renderPlayerCards();
+        }
+
+        // Handle exercise cell
+        function handleExerciseCell(exercise, player) {
+            player.energy += exercise.points;
+            
+            updateInfoDisplay(
+                `${player.name} did ${exercise.icon} <strong>${exercise.name}</strong> and gained ${exercise.points} energy points!<br><br>
+                <strong>Total energy:</strong> ${player.energy}<br><br>
+                Exercise helps keep your body strong and healthy!`,
+                "exercise"
+            );
+            
+            // Occasionally mention eating disorders
+            if (Math.random() > 0.7) {
+                const disorderFact = gameData.eatingDisorderFacts[Math.floor(Math.random() * gameData.eatingDisorderFacts.length)];
+                const disorderElement = document.createElement("div");
+                disorderElement.className = "fun-fact";
+                disorderElement.style.backgroundColor = "#f8d7da";
+                disorderElement.style.borderLeftColor = "#dc3545";
+                disorderElement.innerHTML = `<strong>Important Health Note:</strong> ${disorderFact}`;
+                
+                document.getElementById("infoDisplay").appendChild(disorderElement);
+            }
+            
+            renderPlayerCards();
+        }
+
+        // Handle fruit cell with enhanced information
+        function handleFruitCell(fruit, player) {
+            player.energy += 2;
+            
+            // Create fruit benefits list
+            const benefitsList = fruit.benefits.map(benefit => `<li>${benefit}</li>`).join("");
+            
+            // Create fruit types display
+            const typesDisplay = fruit.types.map(type => `<span class="fruit-type">${type}</span>`).join("");
+            
+            // Create fruit card HTML
+            const fruitCard = document.createElement("div");
+            fruitCard.className = "fruit-card";
+            fruitCard.innerHTML = `
+                <h4>${fruit.icon} ${fruit.name}</h4>
+                <p><strong>Health Benefits:</strong></p>
+                <ul>${benefitsList}</ul>
+                <p><strong>Popular Types:</strong> ${typesDisplay}</p>
+                <p><strong>Fun Fact:</strong> ${fruit.funFact}</p>
+            `;
+            
+            updateInfoDisplay(
+                `${player.name} ate a delicious ${fruit.icon} <strong>${fruit.name}</strong> and gained 2 energy points!`,
+                "fruit"
+            );
+            
+            // Add the fruit card to the info display
+            document.getElementById("infoDisplay").appendChild(fruitCard);
+            
+            renderPlayerCards();
+        }
+
+        // Handle water cell with enhanced information
+        function handleWaterCell(waterInfo, player) {
+            player.energy += 3;
+            
+            // Create water importance list
+            const importanceList = waterInfo.importance.map(item => `<li>${item}</li>`).join("");
+            
+            // Create water sources list
+            const sourcesList = waterInfo.sources.map(source => `<li>${source}</li>`).join("");
+            
+            // Create water types display
+            const typesDisplay = waterInfo.types.map(type => 
+                `<div style="margin: 5px 0;">
+                    <span class="water-type">${type.icon} ${type.name}</span>
+                    <div style="font-size: 0.8rem; margin-left: 10px;">${type.fact}</div>
+                </div>`
+            ).join("");
+            
+            // Create water card HTML
+            const waterCard = document.createElement("div");
+            waterCard.className = "water-card";
+            waterCard.innerHTML = `
+                <h4>💧 The Importance of Water</h4>
+                <p><strong>Why your body needs water:</strong></p>
+                <ul>${importanceList}</ul>
+                <p><strong>Daily water needs:</strong></p>
+                <ul>
+                    <li>Children: ${waterInfo.dailyNeeds.children}</li>
+                    <li>Teens: ${waterInfo.dailyNeeds.teens}</li>
+                    <li>Adults: ${waterInfo.dailyNeeds.adults}</li>
+                </ul>
+                <p><strong>Sources of water:</strong></p>
+                <ul>${sourcesList}</ul>
+                <p><strong>Types of drinking water:</strong></p>
+                ${typesDisplay}
+            `;
+            
+            updateInfoDisplay(
+                `${player.name} drank water and gained 3 energy points!<br><br>
+                <strong>Total energy:</strong> ${player.energy}`,
+                "water"
+            );
+            
+            // Add the water card to the info display
+            document.getElementById("infoDisplay").appendChild(waterCard);
+            
+            renderPlayerCards();
+        }
+
+        // Handle challenge cell
+        function handleChallengeCell(challenge, player) {
+            const infoDisplay = document.getElementById("infoDisplay");
+            
+            // Create challenge HTML
+            infoDisplay.innerHTML = `
+                <h3 style="color: #ba68c8">Nutrition Challenge!</h3>
+                <p><strong>${challenge.question}</strong></p>
+                <div class="challenge-options" id="challengeOptions">
+                    ${challenge.options.map((option, index) => `
+                        <div class="challenge-option" data-index="${index}">${option}</div>
+                    `).join('')}
+                </div>
+                <p id="challengeResult"></p>
+            `;
+            
+            // Add event listeners to challenge options
+            document.querySelectorAll('.challenge-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectedIndex = parseInt(this.dataset.index);
+                    const isCorrect = selectedIndex === challenge.correct;
+                    
+                    // Disable all options
+                    document.querySelectorAll('.challenge-option').forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                        if (parseInt(opt.dataset.index) === challenge.correct) {
+                            opt.classList.add('correct');
+                        } else if (parseInt(opt.dataset.index) === selectedIndex && !isCorrect) {
+                            opt.classList.add('wrong');
+                        }
+                    });
+                    
+                    // Show result
+                    const resultElement = document.getElementById('challengeResult');
+                    if (isCorrect) {
+                        player.energy += 3;
+                        resultElement.innerHTML = `<strong>Correct!</strong> You earned 3 energy points!<br><br>${challenge.fact}`;
+                        resultElement.style.color = "#28a745";
+                    } else {
+                        player.energy = Math.max(1, player.energy - 1);
+                        resultElement.innerHTML = `<strong>Not quite right.</strong> You lost 1 energy point.<br><br>The correct answer is: ${challenge.options[challenge.correct]}<br><br>${challenge.fact}`;
+                        resultElement.style.color = "#dc3545";
+                    }
+                    
+                    // Update player display
+                    renderPlayerCards();
+                    
+                    // Add a continue button
+                    setTimeout(() => {
+                        const continueButton = document.createElement('button');
+                        continueButton.textContent = 'Continue Game';
+                        continueButton.style.marginTop = '15px';
+                        continueButton.addEventListener('click', () => {
+                            updateInfoDisplay(`${player.name} completed the challenge and now has ${player.energy} energy points!`, "challenge");
+                        });
+                        infoDisplay.appendChild(continueButton);
+                    }, 1000);
+                });
+            });
+        }
+
+        // Handle finish cell
+        function handleFinishCell(player) {
+            if (player.nutrients.length === 7) {
+                gameState.gameActive = false;
+                gameState.winner = player.name;
+                updateInfoDisplay(`🎉 ${player.name} wins! They collected all 7 nutrients and reached the finish line! 🎉`, "finish");
+            } else {
+                updateInfoDisplay(
+                    `${player.name} reached the finish line! But they need all 7 nutrients to win.<br><br>
+                    <strong>Nutrients collected:</strong> ${player.nutrients.length}/7<br>
+                    Keep playing to collect all nutrients!`,
+                    "finish"
+                );
+            }
+        }
+
+        // Move to the next player
+        function nextPlayer() {
+            if (!gameState.gameActive) return;
+            
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.players.length;
+            const player = gameState.players[gameState.currentPlayer];
+            
+            updateInfoDisplay(`It's now ${player.name}'s turn! ${player.icon}`, "info");
+            renderPlayerCards();
+        }
+
+        // Initialize the game when the page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
